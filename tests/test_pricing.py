@@ -98,3 +98,35 @@ class PricingTest(unittest.TestCase):
         with self.assertRaises(PricingError) as raised:
             self.pricing.calculate(replace(self.request, departure=None, travelers=0))
         self.assertEqual((raised.exception.field, raised.exception.code), ("departure", "invalid_type"))
+
+    def test_minimum_budget_and_output_types(self):
+        result = self.pricing.calculate(
+            replace(self.request, budget_rub=1, flight_rub=0, daily_rub=0)
+        )
+        self.assertEqual(result.total_rub, 0)
+        self.assertIs(result.within_budget, True)
+        for field in ["days", "flights_rub", "living_rub", "total_rub"]:
+            self.assertIs(type(getattr(result, field)), int)
+
+    def test_validation_precedence(self):
+        cases = [
+            ({"return_date": self.request.departure, "travelers": 0}, "return_date", "invalid_dates"),
+            ({"return_date": None, "flight_rub": -1}, "return_date", "invalid_type"),
+            ({"travelers": 0, "flight_rub": -1}, "travelers", "out_of_range"),
+            ({"flight_rub": -1, "daily_rub": -1}, "flight_rub", "out_of_range"),
+            ({"daily_rub": -1, "budget_rub": 0}, "daily_rub", "out_of_range"),
+        ]
+        for changes, field, code in cases:
+            with self.subTest(changes=changes):
+                with self.assertRaises(PricingError) as raised:
+                    self.pricing.calculate(replace(self.request, **changes))
+                self.assertIsInstance(raised.exception, ValueError)
+                self.assertEqual((raised.exception.field, raised.exception.code), (field, code))
+                self.assertIn(field, str(raised.exception))
+                self.assertIn(code, str(raised.exception))
+
+    def test_budget_exceeded_flag_is_bool(self):
+        self.assertIs(
+            self.pricing.calculate(replace(self.request, budget_rub=1)).within_budget,
+            False,
+        )

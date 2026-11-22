@@ -14,4 +14,4 @@
 
 ## Команды первого backend-среза
 
-Python ≥3.13. Окружение создаётся командой `python3 -m venv .venv`. Внешних зависимостей нет. Запуск тестов из корня — `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v`. Проверка синтаксиса — `.venv/bin/python -m compileall -q src tests`. Исполняемая точка входа этого среза — импорт Pricing из kuda_poehat.pricing по docs/api.md.
+Python ≥3.13. Окружение создаётся командой `python3 -m venv --without-pip .venv`. Внешних зависимостей нет. Запуск тестов из корня — `PYTHONPATH=src .venv/bin/python -m unittest discover -s tests -v`. Проверка синтаксиса — `.venv/bin/python -m compileall -q src tests`. Исполняемая точка входа этого среза — импорт Pricing из kuda_poehat.pricing по docs/api.md.
