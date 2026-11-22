@@ -1,0 +1,22 @@
+test_pricing (unittest.loader._FailedTest.test_pricing) ... ERROR
+test_backend_package_is_importable (test_structure.StructureTest.test_backend_package_is_importable) ... ok
+
+======================================================================
+ERROR: test_pricing (unittest.loader._FailedTest.test_pricing)
+----------------------------------------------------------------------
+ImportError: Failed to import test module: test_pricing
+Traceback (most recent call last):
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 426, in _find_test_path
+    module = self._get_module_from_name(name)
+  File "/opt/homebrew/Cellar/python@3.14/3.14.6/Frameworks/Python.framework/Versions/3.14/lib/python3.14/unittest/loader.py", line 367, in _get_module_from_name
+    __import__(name)
+    ~~~~~~~~~~^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_pricing.py", line 5, in <module>
+    from kuda_poehat.pricing import Pricing, PricingError
+ModuleNotFoundError: No module named 'kuda_poehat.pricing'
+
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.000s
+
+FAILED (errors=1)
