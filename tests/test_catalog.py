@@ -90,28 +90,28 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual((result.flights_rub, result.living_rub, result.total_rub),
                          (80000, 90000, 170000))
 
-def test_default_conditions_and_repeat_with_iterator(self):
-    record = Destination("free", "Город", "Страна", "город",
-                         "Описание", "photo.jpg", 0, "не нужна", "published")
-    catalog = Catalog(iter([record]))
-    card = catalog.get("free")
-    self.assertEqual(card, catalog.get("free"))
-    self.assertIsNone(card.entry_conditions)
-    self.assertEqual(card.daily_rub, 0)
-    self.assertIs(card.available, True)
+    def test_default_conditions_and_repeat_with_iterator(self):
+        record = Destination("free", "Город", "Страна", "город",
+                             "Описание", "photo.jpg", 0, "не нужна", "published")
+        catalog = Catalog(iter([record]))
+        card = catalog.get("free")
+        self.assertEqual(card, catalog.get("free"))
+        self.assertIsNone(card.entry_conditions)
+        self.assertEqual(card.daily_rub, 0)
+        self.assertIs(card.available, True)
 
-def test_withdrawn_preserves_complete_content(self):
-    card = Catalog([replace(self.antalya, status="withdrawn")]).get("antalya")
-    published = Catalog([self.antalya]).get("antalya")
-    self.assertEqual(card, replace(published, available=False))
+    def test_withdrawn_preserves_complete_content(self):
+        card = Catalog([replace(self.antalya, status="withdrawn")]).get("antalya")
+        published = Catalog([self.antalya]).get("antalya")
+        self.assertEqual(card, replace(published, available=False))
 
-def test_enum_fields_reject_comparison_objects(self):
-    class MatchesAnything:
-        def __eq__(self, other):
-            return True
+    def test_enum_fields_reject_comparison_objects(self):
+        class MatchesAnything:
+            def __eq__(self, other):
+                return True
 
-    for field in ("status", "visa", "holiday_type"):
-        record = replace(self.antalya, **{field: MatchesAnything()})
-        with self.subTest(field=field):
-            with self.assertRaises(ValueError):
-                Catalog([record])
+        for field in ("status", "visa", "holiday_type"):
+            record = replace(self.antalya, **{field: MatchesAnything()})
+            with self.subTest(field=field):
+                with self.assertRaises(ValueError):
+                    Catalog([record])
