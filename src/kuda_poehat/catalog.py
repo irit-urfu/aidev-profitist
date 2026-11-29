@@ -18,11 +18,11 @@ class Catalog:
                 value = getattr(record, field)
                 if not isinstance(value, str) or not value.strip():
                     raise ValueError(f"{field}: non-empty text required")
-            if record.holiday_type not in ("море", "горы", "город", "природа"):
+            if type(record.holiday_type) is not str or record.holiday_type not in ("море", "горы", "город", "природа"):
                 raise ValueError("holiday_type: unsupported value")
-            if record.visa not in ("не нужна", "по прилёту", "электронная", "нужна заранее"):
+            if type(record.visa) is not str or record.visa not in ("не нужна", "по прилёту", "электронная", "нужна заранее"):
                 raise ValueError("visa: unsupported value")
-            if record.status not in ("published", "draft", "withdrawn"):
+            if type(record.status) is not str or record.status not in ("published", "draft", "withdrawn"):
                 raise ValueError("status: unsupported value")
             if type(record.daily_rub) is not int or record.daily_rub < 0:
                 raise ValueError("daily_rub: non-negative integer required")
