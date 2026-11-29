@@ -1,0 +1,20 @@
+test_budget_boundaries (test_pricing.PricingTest.test_budget_boundaries) ... ok
+test_budget_exceeded_flag_is_bool (test_pricing.PricingTest.test_budget_exceeded_flag_is_bool) ... ok
+test_calendar_boundaries_and_people (test_pricing.PricingTest.test_calendar_boundaries_and_people) ... ok
+test_error_order (test_pricing.PricingTest.test_error_order) ... ok
+test_invalid_dates (test_pricing.PricingTest.test_invalid_dates) ... ok
+test_large_integer_prices_are_exact (test_pricing.PricingTest.test_large_integer_prices_are_exact) ... ok
+test_minimum_budget_and_output_types (test_pricing.PricingTest.test_minimum_budget_and_output_types) ... ok
+test_numeric_ranges (test_pricing.PricingTest.test_numeric_ranges) ... ok
+test_reference_breakdown (test_pricing.PricingTest.test_reference_breakdown) ... ok
+test_repeat_does_not_mutate_request (test_pricing.PricingTest.test_repeat_does_not_mutate_request) ... ok
+test_strict_date_types (test_pricing.PricingTest.test_strict_date_types) ... ok
+test_strict_numeric_types (test_pricing.PricingTest.test_strict_numeric_types) ... ok
+test_validation_precedence (test_pricing.PricingTest.test_validation_precedence) ... ok
+test_zero_catalog_prices (test_pricing.PricingTest.test_zero_catalog_prices) ... ok
+test_backend_package_is_importable (test_structure.StructureTest.test_backend_package_is_importable) ... ok
+
+----------------------------------------------------------------------
+Ran 15 tests in 0.001s
+
+OK
