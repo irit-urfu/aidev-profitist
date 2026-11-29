@@ -1,0 +1,17 @@
+test_published_card_preserves_all_fields (test_catalog.CatalogTest.test_published_card_preserves_all_fields) ... ERROR
+
+======================================================================
+ERROR: test_published_card_preserves_all_fields (test_catalog.CatalogTest.test_published_card_preserves_all_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 21, in test_published_card_preserves_all_fields
+    Catalog([self.antalya]).get("antalya"),
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+----------------------------------------------------------------------
+Ran 1 test in 0.001s
+
+FAILED (errors=1)
