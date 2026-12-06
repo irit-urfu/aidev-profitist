@@ -1,0 +1,9 @@
+test_published_card_preserves_all_fields (test_catalog.CatalogTest.test_published_card_preserves_all_fields) ... ok
+
+----------------------------------------------------------------------
+Ran 1 test in 0.000s
+
+OK
+real 0.11
+user 0.05
+sys 0.01

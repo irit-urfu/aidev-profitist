@@ -1,0 +1,271 @@
+test_card_is_immutable (test_catalog.CatalogTest.test_card_is_immutable) ... ERROR
+test_catalog_price_integrates_with_pricing (test_catalog.CatalogTest.test_catalog_price_integrates_with_pricing) ... ERROR
+test_draft_and_unknown_are_indistinguishable (test_catalog.CatalogTest.test_draft_and_unknown_are_indistinguishable) ... ERROR
+test_duplicate_ids_rejected (test_catalog.CatalogTest.test_duplicate_ids_rejected) ... ERROR
+test_empty_catalog (test_catalog.CatalogTest.test_empty_catalog) ... ERROR
+test_invalid_records (test_catalog.CatalogTest.test_invalid_records) ... 
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'status': 'unknown'}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'id': ''}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'city': ' '}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'country': None}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'holiday_type': 'other'}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'visa': 'other'}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'description': ''}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'photo': ''}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'daily_rub': -1}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'daily_rub': True}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'daily_rub': 1.5}) ... ERROR
+  test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'entry_conditions': 42}) ... ERROR
+test_optional_conditions (test_catalog.CatalogTest.test_optional_conditions) ... ERROR
+test_published_card_preserves_all_fields (test_catalog.CatalogTest.test_published_card_preserves_all_fields) ... ERROR
+test_source_list_is_snapshotted (test_catalog.CatalogTest.test_source_list_is_snapshotted) ... ERROR
+test_withdrawn_card (test_catalog.CatalogTest.test_withdrawn_card) ... ERROR
+test_budget_boundaries (test_pricing.PricingTest.test_budget_boundaries) ... ok
+test_budget_exceeded_flag_is_bool (test_pricing.PricingTest.test_budget_exceeded_flag_is_bool) ... ok
+test_calendar_boundaries_and_people (test_pricing.PricingTest.test_calendar_boundaries_and_people) ... ok
+test_error_order (test_pricing.PricingTest.test_error_order) ... ok
+test_invalid_dates (test_pricing.PricingTest.test_invalid_dates) ... ok
+test_large_integer_prices_are_exact (test_pricing.PricingTest.test_large_integer_prices_are_exact) ... ok
+test_minimum_budget_and_output_types (test_pricing.PricingTest.test_minimum_budget_and_output_types) ... ok
+test_numeric_ranges (test_pricing.PricingTest.test_numeric_ranges) ... ok
+test_reference_breakdown (test_pricing.PricingTest.test_reference_breakdown) ... ok
+test_repeat_does_not_mutate_request (test_pricing.PricingTest.test_repeat_does_not_mutate_request) ... ok
+test_strict_date_types (test_pricing.PricingTest.test_strict_date_types) ... ok
+test_strict_numeric_types (test_pricing.PricingTest.test_strict_numeric_types) ... ok
+test_validation_precedence (test_pricing.PricingTest.test_validation_precedence) ... ok
+test_zero_catalog_prices (test_pricing.PricingTest.test_zero_catalog_prices) ... ok
+test_backend_package_is_importable (test_structure.StructureTest.test_backend_package_is_importable) ... ok
+
+======================================================================
+ERROR: test_card_is_immutable (test_catalog.CatalogTest.test_card_is_immutable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 58, in test_card_is_immutable
+    card = Catalog([self.antalya]).get("antalya")
+           ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_catalog_price_integrates_with_pricing (test_catalog.CatalogTest.test_catalog_price_integrates_with_pricing)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 84, in test_catalog_price_integrates_with_pricing
+    card = Catalog([self.antalya]).get("antalya")
+           ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_draft_and_unknown_are_indistinguishable (test_catalog.CatalogTest.test_draft_and_unknown_are_indistinguishable)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 38, in test_draft_and_unknown_are_indistinguishable
+    catalog = Catalog([replace(self.antalya, status="draft")])
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_duplicate_ids_rejected (test_catalog.CatalogTest.test_duplicate_ids_rejected)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 49, in test_duplicate_ids_rejected
+    Catalog([self.antalya, replace(self.antalya, city="Другой город")])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_empty_catalog (test_catalog.CatalogTest.test_empty_catalog)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 77, in test_empty_catalog
+    Catalog([]).get("antalya")
+    ~~~~~~~^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'status': 'unknown'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'id': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'city': ' '})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'country': None})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'holiday_type': 'other'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'visa': 'other'})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'description': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'photo': ''})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'daily_rub': -1})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'daily_rub': True})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'daily_rub': 1.5})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_invalid_records (test_catalog.CatalogTest.test_invalid_records) (changes={'entry_conditions': 42})
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 73, in test_invalid_records
+    Catalog([replace(self.antalya, **changes)])
+    ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_optional_conditions (test_catalog.CatalogTest.test_optional_conditions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 80, in test_optional_conditions
+    card = Catalog([replace(self.antalya, entry_conditions=None)]).get("antalya")
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_published_card_preserves_all_fields (test_catalog.CatalogTest.test_published_card_preserves_all_fields)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 21, in test_published_card_preserves_all_fields
+    Catalog([self.antalya]).get("antalya"),
+    ~~~~~~~^^^^^^^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_source_list_is_snapshotted (test_catalog.CatalogTest.test_source_list_is_snapshotted)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 53, in test_source_list_is_snapshotted
+    catalog = Catalog(source)
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+======================================================================
+ERROR: test_withdrawn_card (test_catalog.CatalogTest.test_withdrawn_card)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_catalog.py", line 32, in test_withdrawn_card
+    card = Catalog([record]).get("yerevan")
+           ~~~~~~~^^^^^^^^^^
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/src/kuda_poehat/catalog.py", line 13, in __init__
+    raise NotImplementedError("catalog snapshot is not implemented")
+NotImplementedError: catalog snapshot is not implemented
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.006s
+
+FAILED (errors=21)
