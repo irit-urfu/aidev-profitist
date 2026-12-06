@@ -7,11 +7,18 @@ from kuda_poehat.search import SearchError
 from kuda_poehat.search_dto import SearchRequest as SearchRequestDTO
 
 
+def _parse_date(value: str) -> date:
+    parsed = date.fromisoformat(value)
+    if parsed.isoformat() != value:
+        raise ValueError("expected YYYY-MM-DD")
+    return parsed
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Подбор направления на учебном каталоге")
     parser.add_argument("--city", required=True)
-    parser.add_argument("--departure", required=True, type=date.fromisoformat)
-    parser.add_argument("--return-date", required=True, type=date.fromisoformat)
+    parser.add_argument("--departure", required=True, type=_parse_date)
+    parser.add_argument("--return-date", required=True, type=_parse_date)
     parser.add_argument("--travelers", required=True, type=int)
     parser.add_argument("--budget", required=True, type=int)
     parser.add_argument("--holiday", default="любой",
