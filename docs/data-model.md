@@ -19,3 +19,11 @@ Destination — frozen dataclass. Поля id, city, country, holiday_type, desc
 DestinationCard — frozen dataclass с теми же содержательными полями и available: bool вместо status. Даты, перелёты, климат и расчёт к этому представлению не относятся. Для ФТ-11 климат будет получен отдельным контрактом следующего среза. Снятое направление сохраняет описание, его доступность явно обозначена.
 
 Валидация исходного каталога выполняется Catalog при создании. Модели сами не читают сеть, файлы и часы.
+
+## Подбор ДЗ 9
+
+Flight — frozen dataclass с city, destination_id и flight_rub (целые рубли ≥0). Пара city/destination_id уникальна, строки непустые. Flight описывает оценку туда-обратно на одного.
+
+SearchRequest — frozen dataclass с city, departure, return_date, travelers, budget_rub, holiday_type="любой", visa_free=False. Расчётные типы и диапазоны проверяются существующим Pricing. city принадлежит списку spec.md, holiday_type — любой/море/горы/город/природа, visa_free строго bool. Проверку сегодняшней даты будущая форма выполняет отдельно, исторические даты допустимы для воспроизводимого подбора.
+
+SearchResult — frozen dataclass с card: DestinationCard и price: PriceBreakdown. Это результат одного направления для запроса, без состояния сессии.
