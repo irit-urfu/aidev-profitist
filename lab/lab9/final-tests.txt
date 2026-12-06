@@ -42,6 +42,6 @@ test_shared_demo_excludes_missing_fare_and_unavailable (test_search.SearchTest.t
 test_backend_package_is_importable (test_structure.StructureTest.test_backend_package_is_importable) ... ok
 
 ----------------------------------------------------------------------
-Ran 42 tests in 0.499s
+Ran 42 tests in 0.503s
 
 OK

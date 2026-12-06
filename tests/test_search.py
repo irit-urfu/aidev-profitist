@@ -83,10 +83,10 @@ class SearchTest(unittest.TestCase):
 
     def test_equal_names_use_original_name_and_id(self):
         records = [replace(self.records[0], id=key, city=name)
-                   for key, name in [("z", "Ёлкино"), ("b", "Елкино"), ("a", "Елкино")]]
+                   for key, name in [("a", "Ёлкино"), ("z", "Елкино"), ("b", "Елкино")]]
         flights = [Flight("Екатеринбург", r.id, 20000) for r in records]
         self.assertEqual([r.card.id for r in self.service(records, flights).find(self.request)],
-                         ["a", "b", "z"])
+                         ["b", "z", "a"])
 
     def test_pricing_errors_survive_empty_catalog(self):
         for changes in [{"budget_rub": 0}, {"travelers": 11},
