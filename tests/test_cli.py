@@ -23,7 +23,7 @@ class ConsoleTest(unittest.TestCase):
     def test_empty(self):
         result = self.run_cli("--budget", "1")
         self.assertEqual(result.returncode, 0, result.stderr)
-        self.assertEqual(result.stdout.strip(), "Ничего не нашлось — попробуйте увеличить бюджет или выбрать тип отдыха „любой“")
+        self.assertEqual(result.stdout, "Ничего не нашлось — попробуйте увеличить бюджет или выбрать тип отдыха „любой“\n")
         self.assertEqual(result.stderr, "")
 
     def test_filters_reach_search(self):
@@ -33,6 +33,9 @@ class ConsoleTest(unittest.TestCase):
 
     def test_errors_have_no_traceback(self):
         for options in [("--budget", "0"), ("--budget", "x"),
+                        ("--budget", "170000", "--travelers", "0"),
+                        ("--budget", "170000", "--travelers", "x"),
+                        ("--budget", "170000", "--departure", "20270130"),
                         ("--budget", "170000", "--return-date", "2027-01-30"),
                         ("--budget", "170000", "--departure", "broken")]:
             with self.subTest(options=options):
@@ -47,3 +50,14 @@ class ConsoleTest(unittest.TestCase):
         self.assertEqual(result.returncode, 0)
         self.assertIn("--budget", result.stdout)
         self.assertIn("--visa-free", result.stdout)
+
+    def test_each_filter_individually(self):
+        for flags, expected in [
+            (("--holiday", "море"), "Анталья — 170000 ₽\nДубай — 234000 ₽\nДенпасар — 248000 ₽\n"),
+            (("--visa-free",), "Шерегеш — 121000 ₽\nТбилиси — 142000 ₽\nАнталья — 170000 ₽\nДубай — 234000 ₽\n"),
+        ]:
+            with self.subTest(flags=flags):
+                result = self.run_cli("--budget", "300000", *flags)
+                self.assertEqual(result.returncode, 0, result.stderr)
+                self.assertEqual(result.stdout, expected)
+                self.assertEqual(result.stderr, "")

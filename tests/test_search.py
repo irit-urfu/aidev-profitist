@@ -2,6 +2,7 @@ import unittest
 from dataclasses import replace
 from datetime import date
 
+from kuda_poehat.demo_catalog import create_demo_search
 from kuda_poehat.catalog import Catalog
 from kuda_poehat.catalog_dto import Destination
 from kuda_poehat.pricing import PricingError
@@ -43,7 +44,8 @@ class SearchTest(unittest.TestCase):
         service = self.service()
         self.assertEqual([r.card.city for r in service.find(replace(self.request, holiday_type="море"))],
                          ["Анталья", "Дубай", "Денпасар"])
-        self.assertEqual(len(service.find(replace(self.request, visa_free=True))), 4)
+        self.assertEqual([r.card.city for r in service.find(replace(self.request, visa_free=True))],
+                         ["Шерегеш", "Тбилиси", "Анталья", "Дубай"])
         records = [replace(self.records[0], status="draft"),
                    replace(self.records[1], status="withdrawn"), self.records[2]]
         self.assertEqual(self.service(records, []).find(self.request), ())
@@ -71,3 +73,24 @@ class SearchTest(unittest.TestCase):
             with self.subTest(flights=flights):
                 with self.assertRaises(ValueError):
                     self.service(flights=flights)
+
+    def test_shared_demo_excludes_missing_fare_and_unavailable(self):
+        results = create_demo_search().find(self.request)
+        self.assertEqual([r.card.id for r in results],
+                         ["sheregesh", "tbilisi", "antalya", "dubai", "denpasar", "paris"])
+        self.assertEqual([r.price.total_rub for r in results],
+                         [121000, 142000, 170000, 234000, 248000, 300000])
+
+    def test_equal_names_use_original_name_and_id(self):
+        records = [replace(self.records[0], id=key, city=name)
+                   for key, name in [("z", "Ёлкино"), ("b", "Елкино"), ("a", "Елкино")]]
+        flights = [Flight("Екатеринбург", r.id, 20000) for r in records]
+        self.assertEqual([r.card.id for r in self.service(records, flights).find(self.request)],
+                         ["a", "b", "z"])
+
+    def test_pricing_errors_survive_empty_catalog(self):
+        for changes in [{"budget_rub": 0}, {"travelers": 11},
+                        {"return_date": self.request.departure}, {"departure": "2027-01-30"}]:
+            with self.subTest(changes=changes):
+                with self.assertRaises(PricingError):
+                    self.service([], []).find(replace(self.request, **changes))
