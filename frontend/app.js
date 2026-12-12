@@ -9,9 +9,20 @@ let operation = 0;
 let controller = null;
 try {
   const saved = JSON.parse(sessionStorage.getItem('kuda-session'));
-  if (saved && saved.query && Array.isArray(saved.results) && ['price','weather','duration'].includes(saved.sort)) session=saved;
+  if (validSession(saved)) session=saved;
   else sessionStorage.removeItem('kuda-session');
 } catch {sessionStorage.removeItem('kuda-session');}
+
+function validSession(value) {
+  if(!value || typeof value!=='object' || !value.query || !Array.isArray(value.results) || !['price','weather','duration'].includes(value.sort))return false;
+  const q=value.query;
+  if(!cities.includes(q.city)||!['departure','return_date','today'].every(key=>typeof q[key]==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(q[key]))||!Number.isInteger(q.travelers)||q.travelers<1||q.travelers>10||!Number.isInteger(q.budget_rub)||q.budget_rub<1)return false;
+  return value.results.every(result=>result && result.card && result.price && result.climate && result.flight &&
+    ['id','city','country','photo','visa','holiday_type'].every(key=>typeof result.card[key]==='string') &&
+    ['days','flights_rub','living_rub','total_rub'].every(key=>Number.isInteger(result.price[key])&&result.price[key]>=0) &&
+    Number.isFinite(result.climate.temperature_c) && Number.isFinite(result.climate.precipitation_mm) &&
+    Number.isInteger(result.flight.duration_minutes) && typeof result.flight.direct==='boolean');
+}
 
 function node(tag, text, attrs={}) {
   const element=document.createElement(tag);
@@ -65,7 +76,7 @@ function validate(query) {
   if(query.departure && query.departure<query.today)errors.departure='Дата вылета не может быть раньше сегодняшней';
   if(query.return_date && query.departure && query.return_date<=query.departure)errors.return_date='Дата возвращения должна быть позже даты вылета';
   if(query.travelers!==''&&(!Number.isInteger(query.travelers)||query.travelers<1||query.travelers>10))errors.travelers='Укажите целое число от 1 до 10';
-  if(query.budget_rub!==''&&(!Number.isSafeInteger(query.budget_rub)||query.budget_rub<1))errors.budget_rub='Укажите целую сумму больше нуля';
+  if(query.budget_rub!==''&&(!Number.isInteger(query.budget_rub)||query.budget_rub<1))errors.budget_rub='Укажите целую сумму больше нуля';
   return errors;
 }
 function renderForm(errors={}) {
@@ -139,7 +150,7 @@ async function renderCard(id,chosenMonth) {
     const aside=node('aside',null,{class:'detail-aside'});const weather=node('section',null,{class:'panel climate'});weather.append(node('h2','Климат'));
     const label=node('label','Месяц');const select=node('select',null,{'aria-label':'Месяц'});months.forEach((name,i)=>select.append(node('option',name,{value:i+1})));select.value=month;select.addEventListener('change',()=>renderCard(id,Number(select.value)));label.append(select);weather.append(label,node('p','Средние значения за 10 лет. Учебные данные.',{class:'hint'}));
     const metrics=node('div',null,{class:'climate-metrics'});metrics.append(node('strong',`${climate.temperature_c} °C`),node('strong',`${climate.precipitation_mm} мм`));weather.append(metrics);aside.append(weather);
-    if(price){const calculation=node('section',null,{class:'panel calculation','data-price':''});calculation.append(node('h2','Расчёт поездки'),node('p',`Перелёт туда-обратно × ${session.query.travelers}: ${money(price.flights_rub)}`),node('p',`Расход в день × ${price.days} дней × ${session.query.travelers}: ${money(price.living_rub)}`),node('p',`Итого ${money(price.total_rub)}`,{class:'price'}),node('p','Оценка, не цена покупки',{class:'hint'}));aside.append(calculation);}
+    if(price){const calculation=node('section',null,{class:'panel calculation','data-price':''});calculation.append(node('h2','Расчёт поездки'),node('p',`${session.query.departure} — ${session.query.return_date} · ${price.days} дней · ${session.query.travelers} человека`),node('p',`Перелёт туда-обратно: ${money(price.flights_rub/session.query.travelers)} × ${session.query.travelers} = ${money(price.flights_rub)}`),node('p',`На месте: ${money(card.daily_rub)} × ${price.days} дней × ${session.query.travelers} = ${money(price.living_rub)}`),node('p',`Итого: ${money(price.total_rub)}`,{class:'price'}),node('p','Оценка, не цена покупки',{class:'hint'}));aside.append(calculation);}
     else if(card.available)aside.append(action('Посчитать в подборе','/',()=>navigate('/')));
     layout.append(description,aside);app.append(layout);
   }catch(error){if(revision!==operation||error.name==='AbortError')return;app.replaceChildren();if(error.status===404){app.append(title('404','Направление не найдено'),action('К подбору','/',()=>navigate('/')));}else failure('Не удалось загрузить направление',()=>renderCard(id,month));}

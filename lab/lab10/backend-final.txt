@@ -49,8 +49,9 @@ test_full_reference_and_budget (test_web_service.WebServiceTest.test_full_refere
 test_prepared_catalog_with_200_published_destinations (test_web_service.WebServiceTest.test_prepared_catalog_with_200_published_destinations) ... ok
 test_sorts_and_filters (test_web_service.WebServiceTest.test_sorts_and_filters) ... ok
 test_strict_types_dates_and_boundaries (test_web_service.WebServiceTest.test_strict_types_dates_and_boundaries) ... ok
+test_weather_duration_ties_use_price_then_city (test_web_service.WebServiceTest.test_weather_duration_ties_use_price_then_city) ... ok
 
 ----------------------------------------------------------------------
-Ran 51 tests in 1.566s
+Ran 52 tests in 1.548s
 
 OK

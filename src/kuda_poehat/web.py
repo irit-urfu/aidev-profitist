@@ -29,6 +29,8 @@ def create_server(port: int = 0, service: WebService | None = None) -> Threading
 
         do_PUT = do_DELETE
         do_PATCH = do_DELETE
+        do_OPTIONS = do_DELETE
+        do_HEAD = do_DELETE
 
         def log_message(self, format, *args):
             pass
@@ -86,7 +88,7 @@ def create_server(port: int = 0, service: WebService | None = None) -> Threading
                 self._send(400, {"errors": error.errors})
             except CatalogNotFound:
                 self._send(404, {"error": "Направление не найдено"})
-            except (json.JSONDecodeError, UnicodeError):
+            except (ValueError, UnicodeError):
                 self._send(400, {"error": "Некорректный JSON"})
             except Exception:
                 self._send(500, {"error": "Не удалось выполнить запрос"})
