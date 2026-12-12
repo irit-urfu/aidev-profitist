@@ -5,11 +5,13 @@ import {mkdir, writeFile} from 'node:fs/promises';
 
 const server = spawn(process.env.PYTHON || '.venv/bin/python', ['-m', 'kuda_poehat.web', '--port', '0'], {env:{...process.env,PYTHONPATH:'src'}});
 const base = await new Promise((resolve,reject)=>{server.stdout.on('data',data=>{const found=String(data).match(/http:\/\/127\.0\.0\.1:\d+/);if(found)resolve(found[0]);});server.on('exit',code=>reject(new Error(`server exited ${code}`)));});
-const browser = await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
+let browser;
 const evidence=[];
 const record=(name)=>{evidence.push(name);console.log('PASS',name);};
 try {
+ browser = await chromium.launch({executablePath:process.env.CHROME_PATH || '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',headless:true});
  const page=await browser.newPage({viewport:{width:360,height:844}});
+ page.setDefaultTimeout(5000);
  await page.addInitScript(()=>{const RealDate=Date;window.Date=class extends RealDate{constructor(...args){super(...(args.length?args:['2027-01-15T12:00:00']));}static now(){return new RealDate('2027-01-15T12:00:00').getTime();}};});
  const errors=[];page.on('pageerror',error=>errors.push(String(error)));
  const checkLayout=async(name)=>{
@@ -131,4 +133,4 @@ try {
  assert.deepEqual(errors,[]);
  await writeFile('lab/lab10/browser-results.json',JSON.stringify({base,checks:evidence,pageErrors:errors},null,2));
  console.log(`OK ${evidence.length} browser scenario groups`);
-} finally {await browser.close();server.kill();}
+} finally {await browser?.close();server.kill();}
