@@ -27,3 +27,9 @@ Flight — frozen dataclass с city, destination_id и flight_rub (целые р
 SearchRequest — frozen dataclass с city, departure, return_date, travelers, budget_rub, holiday_type="любой", visa_free=False. Расчётные типы и диапазоны проверяются существующим Pricing. city принадлежит списку spec.md, holiday_type — любой/море/горы/город/природа, visa_free строго bool. Проверку сегодняшней даты будущая форма выполняет отдельно, исторические даты допустимы для воспроизводимого подбора.
 
 SearchResult — frozen dataclass с card: DestinationCard и price: PriceBreakdown. Это результат одного направления для запроса, без состояния сессии.
+
+## Веб-представления ДЗ 10
+
+К существующим immutable DTO без изменения их полей добавляется подготовленный WebCatalog: Catalog + ids + Flight, отображение (город,id) → {duration_minutes:int>0,direct:bool}, id → 12 Climate(month:int 1–12,temperature_c:number,precipitation_mm:number>=0). Для каждого направления все 12 месяцев; проверка выполняется при загрузке набора. Цены и режимы учебные, не актуальные предложения.
+
+Новые HTTP-представления определены в api.md. Card/PriceBreakdown сериализуются по именам dataclass; climate содержит temperature_c/precipitation_mm, flight — duration_minutes/direct. Денежные поля остаются int. Фото — разрешённые локальные /assets/*.jpg. Каталог read-only, до 200 направлений. sessionStorage — состояние только текущей вкладки, не база пользовательских данных; повреждённая запись удаляется, форма доступна снова. Схемы БД и миграции неприменимы.
