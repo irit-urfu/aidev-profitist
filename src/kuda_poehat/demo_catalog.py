@@ -4,7 +4,7 @@ from kuda_poehat.search import Search
 from kuda_poehat.search_dto import Flight as FlightDTO
 
 
-def create_demo_search() -> Search:
+def create_demo_records() -> tuple[list[DestinationDTO], list[FlightDTO]]:
     rows = (
         ("sheregesh", "Шерегеш", "Россия", "горы", 4500, 20000, "не нужна", "published"),
         ("tbilisi", "Тбилиси", "Грузия", "город", 4000, 35000, "не нужна", "published"),
@@ -23,4 +23,9 @@ def create_demo_search() -> Search:
                                       key + ".jpg", daily, visa, status))
         if fare is not None:
             flights.append(FlightDTO("Екатеринбург", key, fare))
+    return records, flights
+
+
+def create_demo_search() -> Search:
+    records, flights = create_demo_records()
     return Search(Catalog(records), [record.id for record in records], flights)
