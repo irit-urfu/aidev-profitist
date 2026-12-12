@@ -95,3 +95,17 @@ class WebServiceTest(unittest.TestCase):
         service = WebService(data)
         self.assertEqual(len(service.search(self.query)["results"]), 200)
         self.assertEqual(service.detail("sample-199", 7, self.query)["price"]["total_rub"], 170000)
+
+    def test_weather_duration_ties_use_price_then_city(self):
+        from kuda_poehat.demo_catalog import create_demo_records
+        records, flights = create_demo_records()
+        entries = tuple(replace(records[2], id=key, city=city)
+                        for key, city in [("a", "Ялта"), ("b", "Томск"), ("c", "Анапа")])
+        fares = tuple(replace(flights[2], destination_id=r.id, flight_rub=fare)
+                      for r, fare in zip(entries, [40000, 30000, 40000]))
+        data = WebDataset(entries, fares,
+                          {("Екатеринбург", r.id): {"duration_minutes": 260, "direct": True} for r in entries},
+                          {r.id: tuple({"temperature_c": 12, "precipitation_mm": 80} for _ in range(12)) for r in entries})
+        for sort in ["price", "weather", "duration"]:
+            with self.subTest(sort=sort):
+                self.assertEqual([r["card"]["id"] for r in WebService(data).search({**self.query, "sort": sort})["results"]], ["b", "c", "a"])

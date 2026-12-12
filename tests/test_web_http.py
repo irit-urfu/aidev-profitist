@@ -51,6 +51,8 @@ class HttpTest(unittest.TestCase):
                 self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
                 self.assertEqual(headers["X-Content-Type-Options"], "nosniff")
         self.assertEqual(self.request("/api/search", b"{")[0], 400)
+        self.assertEqual(self.request("/api/search", b'{"travelers":' + b"1" * 5000 + b"}")[0], 400)
+        self.assertEqual(self.request("/api/search", method="OPTIONS")[0], 405)
         self.assertEqual(self.request("/api/search", [1])[0], 400)
         self.assertEqual(self.request("/api/search", b"x" * 17000)[0], 413)
         self.assertEqual(self.request("/api/search", method="DELETE")[0], 405)
