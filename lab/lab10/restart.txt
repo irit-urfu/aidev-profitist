@@ -1,0 +1,3 @@
+run 1: HTTP 200; start 0.0171s; same port 63920
+run 2: HTTP 200; start 0.0072s; same port 63920
+PASS restart, static catalogue, no migrations

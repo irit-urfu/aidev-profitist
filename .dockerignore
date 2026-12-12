@@ -1,0 +1,17 @@
+.git
+.venv
+node_modules
+.env
+__pycache__
+*.pyc
+lab/lab0
+lab/lab1
+lab/lab2
+lab/lab3
+lab/lab5
+lab/lab6
+lab/lab7
+lab/lab8
+lab/lab9
+lab/lab10/images
+lab/lab10/*review*
