@@ -1,8 +1,9 @@
-from dataclasses import asdict, replace
+from dataclasses import asdict
 from datetime import date
 
 from kuda_poehat.catalog import Catalog
-from kuda_poehat.demo_catalog import create_demo_records
+from kuda_poehat.web_data import create_web_dataset
+from kuda_poehat.web_dto import WebDataset as WebDatasetDTO
 from kuda_poehat.search import Search
 from kuda_poehat.search_dto import SearchRequest as SearchRequestDTO
 
@@ -18,36 +19,23 @@ class WebService:
                "Нижний Новгород", "Челябинск", "Красноярск", "Самара", "Уфа")
     _TYPES = ("любой", "море", "горы", "город", "природа")
 
-    def __init__(self):
-        records, flights = create_demo_records()
-        descriptions = {"antalya": "Город на Средиземном море с пляжами и старым центром",
-                        "sheregesh": "Горный курорт с лесными склонами и снежными трассами",
-                        "tbilisi": "Город на Куре со старинными кварталами и уютными дворами",
-                        "dubai": "Город у Персидского залива с пляжами и современной архитектурой",
-                        "denpasar": "Островное направление с пляжами и тропической природой",
-                        "paris": "Город музеев, набережных и исторических улиц"}
-        records = [replace(record, photo=f"/assets/{record.id if record.id in descriptions else 'sea'}.jpg",
-                           description=descriptions.get(record.id, "Учебное направление"),
-                           entry_conditions="Учебные данные") for record in records]
-        self._catalog = Catalog(records)
-        self._search = Search(self._catalog, [r.id for r in records], flights)
-        travel = [(240, False), (320, False), (260, True), (300, True), (720, False), (480, False)]
-        self._flight = {("Екатеринбург", record.id): {"duration_minutes": minutes, "direct": direct}
-                        for record, (minutes, direct) in zip(records, travel)}
-        temperatures = {
-            "sheregesh": [-15, -12, -6, 2, 10, 17, 20, 17, 10, 2, -7, -13],
-            "tbilisi": [4, 5, 9, 15, 20, 25, 28, 27, 22, 16, 10, 5],
-            "antalya": [12, 13, 15, 18, 22, 26, 28, 28, 25, 21, 17, 13],
-            "dubai": [20, 21, 24, 28, 32, 34, 36, 36, 33, 30, 25, 22],
-            "denpasar": [27, 27, 28, 28, 28, 27, 27, 27, 27, 28, 28, 28],
-            "paris": [5, 6, 9, 12, 16, 19, 21, 21, 17, 13, 8, 5],
-        }
-        self._climate = {}
-        for record in records:
-            values = temperatures.get(record.id, [15] * 12)
-            rain = [80, 70, 55, 40, 25, 10, 2, 4, 15, 45, 60, 85] if record.id == "antalya" else [40] * 12
-            self._climate[record.id] = tuple({"temperature_c": temperature, "precipitation_mm": precipitation}
-                                              for temperature, precipitation in zip(values, rain))
+    def __init__(self, dataset: WebDatasetDTO | None = None):
+        data = dataset if dataset is not None else create_web_dataset()
+        self._catalog = Catalog(data.records)
+        self._search = Search(self._catalog, [r.id for r in data.records], data.flights)
+        self._flight = {key: dict(value) for key, value in data.flight_info.items()}
+        self._climate = {key: tuple(dict(value) for value in values) for key, values in data.climate.items()}
+        for record in data.records:
+            months = self._climate.get(record.id, ())
+            if len(months) != 12:
+                raise ValueError(f"climate: twelve months required for {record.id}")
+            for month in months:
+                if type(month.get("temperature_c")) not in (int, float) or type(month.get("precipitation_mm")) not in (int, float) or month["precipitation_mm"] < 0:
+                    raise ValueError(f"climate: invalid values for {record.id}")
+        for flight in data.flights:
+            info = self._flight.get((flight.city, flight.destination_id))
+            if info is None or type(info.get("duration_minutes")) is not int or info["duration_minutes"] <= 0 or type(info.get("direct")) is not bool:
+                raise ValueError(f"flight: missing or invalid travel data for {flight.destination_id}")
 
     def search(self, query: dict) -> dict:
         request = self._validate(query)

@@ -1,0 +1,17 @@
+{
+  "base": "http://127.0.0.1:39263",
+  "checks": [
+    "FT-4/8: empty required fields and ten supported cities",
+    "FT-8: all invalid fields reported, input retained",
+    "FT-1/2/5/10/49: loading, one failure, retry, six complete results",
+    "FT-6/7: exact weather and duration orders",
+    "FT-11/12/13/14/49: card failure/retry, July climate, unchanged price",
+    "FT-50: back and reload restore results and sort",
+    "FT-15: direct link in existing tab has no price",
+    "FT-19: withdrawn, draft and unknown states with actual HTTP 404",
+    "FT-9/50: empty recovery, retained form and reset sort",
+    "FT-3: holiday and visa filters through real browser",
+    "corrupted tab session recovers to usable form"
+  ],
+  "pageErrors": []
+}

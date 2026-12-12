@@ -9,12 +9,12 @@ from kuda_poehat.catalog import CatalogNotFound
 from kuda_poehat.web_service import WebService, WebValidationError
 
 
-def create_server(port: int = 0) -> ThreadingHTTPServer:
-    service = WebService()
+def create_server(port: int = 0, service: WebService | None = None) -> ThreadingHTTPServer:
+    service = service if service is not None else WebService()
     root = Path(__file__).resolve().parents[2]
     frontend = root / "frontend"
     photos = root / "lab/lab4/prototype/assets"
-    files = {"/app.js": frontend / "app.js", "/styles.css": frontend / "styles.css"}
+    files = {"/app.js": frontend / "app.js", "/styles.css": frontend / "styles.css", "/credits": photos / "CREDITS.md", "/fonts/InterVariable.woff2": frontend / "fonts/InterVariable.woff2"}
     files.update({f"/assets/{p.name}": p for p in photos.glob("*.jpg")})
 
     class Handler(BaseHTTPRequestHandler):
@@ -38,7 +38,7 @@ def create_server(port: int = 0) -> ThreadingHTTPServer:
             try:
                 if self.command == "GET" and path in files:
                     file = files[path]
-                    self._send(200, file.read_bytes(), mimetypes.guess_type(file.name)[0])
+                    self._send(200, file.read_bytes(), mimetypes.guess_type(file.name)[0] or "text/plain")
                     return
                 if path.startswith("/api/"):
                     payload = None
