@@ -1,5 +1,7 @@
 import unittest
 from copy import deepcopy
+from dataclasses import replace
+from kuda_poehat.web_dto import WebDataset
 
 from kuda_poehat.catalog import CatalogNotFound
 from kuda_poehat.web_service import WebService, WebValidationError
@@ -81,3 +83,15 @@ class WebServiceTest(unittest.TestCase):
                 self.service.detail("antalya", month)
         with self.assertRaises(WebValidationError):
             self.service.detail("antalya", 1, {**self.query, "budget_rub": 1})
+
+    def test_prepared_catalog_with_200_published_destinations(self):
+        from kuda_poehat.demo_catalog import create_demo_records
+        records, flights = create_demo_records()
+        entries = tuple(replace(records[2], id=f"sample-{i}", city=f"Город {i}") for i in range(200))
+        fares = tuple(replace(flights[2], destination_id=r.id) for r in entries)
+        data = WebDataset(entries, fares,
+                          {("Екатеринбург", r.id): {"duration_minutes": 260, "direct": True} for r in entries},
+                          {r.id: tuple({"temperature_c": 12, "precipitation_mm": 80} for _ in range(12)) for r in entries})
+        service = WebService(data)
+        self.assertEqual(len(service.search(self.query)["results"]), 200)
+        self.assertEqual(service.detail("sample-199", 7, self.query)["price"]["total_rub"], 170000)

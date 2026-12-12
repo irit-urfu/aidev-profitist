@@ -1,0 +1,20 @@
+test_card_climate_and_price_unchanged (test_web_service.WebServiceTest.test_card_climate_and_price_unchanged) ... ok
+test_collects_all_errors_and_preserves_input (test_web_service.WebServiceTest.test_collects_all_errors_and_preserves_input) ... ok
+test_direct_withdrawn_missing_and_month_errors (test_web_service.WebServiceTest.test_direct_withdrawn_missing_and_month_errors) ... ok
+test_full_reference_and_budget (test_web_service.WebServiceTest.test_full_reference_and_budget) ... ok
+test_prepared_catalog_with_200_published_destinations (test_web_service.WebServiceTest.test_prepared_catalog_with_200_published_destinations) ... ERROR
+test_sorts_and_filters (test_web_service.WebServiceTest.test_sorts_and_filters) ... ok
+test_strict_types_dates_and_boundaries (test_web_service.WebServiceTest.test_strict_types_dates_and_boundaries) ... ok
+
+======================================================================
+ERROR: test_prepared_catalog_with_200_published_destinations (test_web_service.WebServiceTest.test_prepared_catalog_with_200_published_destinations)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_web_service.py", line 95, in test_prepared_catalog_with_200_published_destinations
+    service = WebService(data)
+TypeError: WebService.__init__() takes 1 positional argument but 2 were given
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.003s
+
+FAILED (errors=1)
