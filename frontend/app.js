@@ -12,6 +12,7 @@ try {
   if (validSession(saved)) session=saved;
   else sessionStorage.removeItem('kuda-session');
 } catch {sessionStorage.removeItem('kuda-session');}
+if (history.state?.fromResults) history.replaceState({},'',location.href);
 
 function validSession(value) {
   if(!value || typeof value!=='object' || !value.query || !Array.isArray(value.results) || !['price','weather','duration'].includes(value.sort))return false;
