@@ -8,5 +8,7 @@ PASS FT-15: direct link in existing tab has no price
 PASS FT-19: withdrawn, draft and unknown states with actual HTTP 404
 PASS FT-9/50: empty recovery, retained form and reset sort
 PASS FT-3: holiday and visa filters through real browser
+PASS FT-12: February trip versus January device month in same tab
 PASS corrupted tab session recovers to usable form
-OK 11 browser scenario groups
+PASS structurally invalid JSON session recovers to usable form
+OK 13 browser scenario groups

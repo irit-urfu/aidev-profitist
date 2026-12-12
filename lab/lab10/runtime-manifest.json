@@ -1,0 +1,27 @@
+{
+  "runtime_commit": "c6f380588f857ae1d02abb4be3ff1d89030dea7b",
+  "files": {
+    "frontend/app.js": "c5316fce6b23010bdc7ba45837c55bf2c937132740a9470ee8125561ad7943bf",
+    "frontend/fonts/InterVariable.woff2": "693b77d4f32ee9b8bfc995589b5fad5e99adf2832738661f5402f9978429a8e3",
+    "frontend/fonts/LICENSE.txt": "262481e844521b326f5ecd053e59b98c8b2da78c8ee1bdbb6e8174305e54935a",
+    "frontend/index.html": "009d619dbd459320760967a9d8a53a1f67419e59b535c444cdd602b202b4c110",
+    "frontend/styles.css": "815e8df3c9c2c96cd28cc4386f02ccaf8fee04eb589701a4bef2389223879ee7",
+    "scripts/lighthouse.mjs": "c7856031c7a9add4707edf4c5b7c89fdfe3e2d69c771bb58e8576c0cf2c05892",
+    "scripts/load.k6.js": "aaec371951d6026e1b0e634c6025a464010979d2b28ae30d6419b527bf6e8e89",
+    "scripts/load_server.py": "157f5ab8193ca5fc5f9a7f8e17ecc0dfc6a3e781b1d49c9a2c26e48cd9838157",
+    "src/kuda_poehat/__init__.py": "8ae83a9951f2661bd83f8139d290e8ecfdd5313d8e5634b3421006ea1513491c",
+    "src/kuda_poehat/__main__.py": "3dc28e682a7537c3c1242633b38a2cd04abfc7a26e84a12314fe626ce257e53d",
+    "src/kuda_poehat/catalog.py": "14c420b8f554932f39028d69cd12eb4194bc35d9f3abdc6559724e622878d509",
+    "src/kuda_poehat/catalog_dto.py": "445e6e1584d28331f62a626b7e206c67b04952b4c6611a4ed3d4d34185fe1734",
+    "src/kuda_poehat/demo_catalog.py": "ddda9efe3a0fa61a7b299167a1f5a132ec2e31f6f9ded3d3e4f13160fbb8fc28",
+    "src/kuda_poehat/pricing.py": "84766aafa2954d0db196be82188e030a82554a07ade37593b68d38152098d0e1",
+    "src/kuda_poehat/pricing_dto.py": "10c9657219748182d2a91d8f7b7aa5ef6daf1ef8a1800b2812d6c760cbb0acf6",
+    "src/kuda_poehat/search.py": "42db9c6272575e9553ad4868da581f93450fec49a8b7a16b4f3350be84d8d5fe",
+    "src/kuda_poehat/search_dto.py": "f59386f70261e1b06ec872f3012de7ac909833393102a0f645237fa7df9261c5",
+    "src/kuda_poehat/web.py": "851d6095c8358e3087251d9a52e98586c79cf66e75b359be5d08987a263324ae",
+    "src/kuda_poehat/web_data.py": "aa1d3b1dedfd14b8615d758d3254ddbfe871e086cce224f8c29cbbb3faacdcb0",
+    "src/kuda_poehat/web_dto.py": "66c12438e07f53d27de911328bdf614ba7f001d4a7ea414a17bdd163e2034825",
+    "src/kuda_poehat/web_service.py": "ad42697eba3ac3cd1ca5ac0961ca23c6d946308f060491d16b1dccfc54972e4c"
+  },
+  "test_image": "sha256:78f475c586db114cc56e3ae8198557aac1412fa7833a9884b35aebadac2bc939"
+}
