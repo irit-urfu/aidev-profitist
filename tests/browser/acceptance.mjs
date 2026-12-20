@@ -96,9 +96,11 @@ try {
  const recipient=await browser.newPage({viewport:{width:360,height:844}});
  try {
   await recipient.addInitScript(()=>{navigator.clipboard.writeText=async()=>{throw new DOMException('Denied','NotAllowedError');};});
-  await recipient.goto(copied+'?extra=1#details');
+  await recipient.goto(copied);
   await recipient.getByRole('heading',{name:'Анталья, Турция',exact:true}).waitFor();
   assert.equal(await recipient.locator('[data-price]').count(),0);
+  assert.equal(await recipient.getByRole('button',{name:'Копировать ссылку',exact:true}).count(),1);
+  await recipient.goto(copied+'?extra=1#details');
   await recipient.getByRole('button',{name:'Копировать ссылку',exact:true}).click();
   await recipient.getByRole('status').filter({hasText:'Скопируйте ссылку вручную'}).waitFor();
   const manualLink=recipient.getByRole('textbox',{name:'Ссылка на направление',exact:true});
