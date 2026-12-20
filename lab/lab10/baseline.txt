@@ -1,0 +1,47 @@
+test_card_is_immutable (test_catalog.CatalogTest.test_card_is_immutable) ... ok
+test_catalog_price_integrates_with_pricing (test_catalog.CatalogTest.test_catalog_price_integrates_with_pricing) ... ok
+test_default_conditions_and_repeat_with_iterator (test_catalog.CatalogTest.test_default_conditions_and_repeat_with_iterator) ... ok
+test_draft_and_unknown_are_indistinguishable (test_catalog.CatalogTest.test_draft_and_unknown_are_indistinguishable) ... ok
+test_duplicate_ids_rejected (test_catalog.CatalogTest.test_duplicate_ids_rejected) ... ok
+test_empty_catalog (test_catalog.CatalogTest.test_empty_catalog) ... ok
+test_enum_fields_reject_comparison_objects (test_catalog.CatalogTest.test_enum_fields_reject_comparison_objects) ... ok
+test_invalid_records (test_catalog.CatalogTest.test_invalid_records) ... ok
+test_optional_conditions (test_catalog.CatalogTest.test_optional_conditions) ... ok
+test_published_card_preserves_all_fields (test_catalog.CatalogTest.test_published_card_preserves_all_fields) ... ok
+test_source_list_is_snapshotted (test_catalog.CatalogTest.test_source_list_is_snapshotted) ... ok
+test_withdrawn_card (test_catalog.CatalogTest.test_withdrawn_card) ... ok
+test_withdrawn_preserves_complete_content (test_catalog.CatalogTest.test_withdrawn_preserves_complete_content) ... ok
+test_each_filter_individually (test_cli.ConsoleTest.test_each_filter_individually) ... ok
+test_empty (test_cli.ConsoleTest.test_empty) ... ok
+test_errors_have_no_traceback (test_cli.ConsoleTest.test_errors_have_no_traceback) ... ok
+test_filters_reach_search (test_cli.ConsoleTest.test_filters_reach_search) ... ok
+test_help (test_cli.ConsoleTest.test_help) ... ok
+test_main_path (test_cli.ConsoleTest.test_main_path) ... ok
+test_budget_boundaries (test_pricing.PricingTest.test_budget_boundaries) ... ok
+test_budget_exceeded_flag_is_bool (test_pricing.PricingTest.test_budget_exceeded_flag_is_bool) ... ok
+test_calendar_boundaries_and_people (test_pricing.PricingTest.test_calendar_boundaries_and_people) ... ok
+test_error_order (test_pricing.PricingTest.test_error_order) ... ok
+test_invalid_dates (test_pricing.PricingTest.test_invalid_dates) ... ok
+test_large_integer_prices_are_exact (test_pricing.PricingTest.test_large_integer_prices_are_exact) ... ok
+test_minimum_budget_and_output_types (test_pricing.PricingTest.test_minimum_budget_and_output_types) ... ok
+test_numeric_ranges (test_pricing.PricingTest.test_numeric_ranges) ... ok
+test_reference_breakdown (test_pricing.PricingTest.test_reference_breakdown) ... ok
+test_repeat_does_not_mutate_request (test_pricing.PricingTest.test_repeat_does_not_mutate_request) ... ok
+test_strict_date_types (test_pricing.PricingTest.test_strict_date_types) ... ok
+test_strict_numeric_types (test_pricing.PricingTest.test_strict_numeric_types) ... ok
+test_validation_precedence (test_pricing.PricingTest.test_validation_precedence) ... ok
+test_zero_catalog_prices (test_pricing.PricingTest.test_zero_catalog_prices) ... ok
+test_equal_names_use_original_name_and_id (test_search.SearchTest.test_equal_names_use_original_name_and_id) ... ok
+test_equal_prices_use_russian_city_order (test_search.SearchTest.test_equal_prices_use_russian_city_order) ... ok
+test_filters_and_unavailable_records (test_search.SearchTest.test_filters_and_unavailable_records) ... ok
+test_invalid_and_duplicate_flights (test_search.SearchTest.test_invalid_and_duplicate_flights) ... ok
+test_invalid_request_on_empty_catalog (test_search.SearchTest.test_invalid_request_on_empty_catalog) ... ok
+test_pricing_errors_survive_empty_catalog (test_search.SearchTest.test_pricing_errors_survive_empty_catalog) ... ok
+test_reference_and_budget_boundaries (test_search.SearchTest.test_reference_and_budget_boundaries) ... ok
+test_shared_demo_excludes_missing_fare_and_unavailable (test_search.SearchTest.test_shared_demo_excludes_missing_fare_and_unavailable) ... ok
+test_backend_package_is_importable (test_structure.StructureTest.test_backend_package_is_importable) ... ok
+
+----------------------------------------------------------------------
+Ran 42 tests in 0.468s
+
+OK

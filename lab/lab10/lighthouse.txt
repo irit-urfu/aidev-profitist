@@ -1,0 +1,4 @@
+run 1: mobile performance 94
+run 2: mobile performance 100
+run 3: mobile performance 100
+PASS NFR-6, median 100

@@ -1,0 +1,16 @@
+test_routes_errors_and_security (test_web_http.HttpTest.test_routes_errors_and_security) ... FAIL
+test_search_and_detail (test_web_http.HttpTest.test_search_and_detail) ... ok
+
+======================================================================
+FAIL: test_routes_errors_and_security (test_web_http.HttpTest.test_routes_errors_and_security)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/tests/test_web_http.py", line 54, in test_routes_errors_and_security
+    self.assertEqual(self.request("/api/search", b'{"travelers":' + b"1" * 5000 + b"}")[0], 400)
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: 500 != 400
+
+----------------------------------------------------------------------
+Ran 2 tests in 1.035s
+
+FAILED (failures=1)

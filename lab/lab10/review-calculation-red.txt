@@ -1,0 +1,38 @@
+PASS FT-4/8: empty required fields and ten supported cities
+PASS FT-8: all invalid fields reported, input retained
+PASS FT-1/2/5/10/49: loading, one failure, retry, six complete results
+PASS FT-6/7: exact weather and duration orders
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: The input did not match the regular expression /40\s*000 ₽ × 2/. Input:
+
+'Расчёт поездки\n' +
+  '\n' +
+  'Перелёт туда-обратно × 2: 80 000 ₽\n' +
+  '\n' +
+  'Расход в день × 9 дней × 2: 90 000 ₽\n' +
+  '\n' +
+  'Итого 170 000 ₽\n' +
+  '\n' +
+  'Оценка, не цена покупки'
+
+    at file:///workspace/tests/browser/acceptance.mjs:76:9 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 'Расчёт поездки\n' +
+    '\n' +
+    'Перелёт туда-обратно × 2: 80 000 ₽\n' +
+    '\n' +
+    'Расход в день × 9 дней × 2: 90 000 ₽\n' +
+    '\n' +
+    'Итого 170 000 ₽\n' +
+    '\n' +
+    'Оценка, не цена покупки',
+  expected: /40\s*000 ₽ × 2/,
+  operator: 'match',
+  diff: 'simple'
+}
+
+Node.js v24.24.0

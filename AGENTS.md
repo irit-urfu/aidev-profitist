@@ -16,3 +16,7 @@
 ## Дизайн
 
 Источник — docs/design.md. Файл Figma btJdJXnOOhzBbkcwC3GUdZ, страница «ДЗ 6». Перед работой через figma-console вызови figma_list_open_files. Передавай fileKey, сохраняй живые слои и Auto Layout, проверяй экспорт каждого изменённого фрейма.
+
+## Завершённый веб-контур
+
+Запуск: PYTHONPATH=src .venv/bin/python -m kuda_poehat.web --port 8000. Браузерная приёмка: npm ci, CHROME_PATH=<chrome> node tests/browser/acceptance.mjs; альтернатива — Dockerfile.test по README. Только локальный стенд, без production и внешних API. Методика ДЗ 10: agent-development-method v0.4.0 (da33e115d2fb089e90c1fc4d94693696cec71707), маршрут pipelines/feature.md, детали в lab/lab10/plan.md. Нормативные ФТ остаются в spec.md, план не уменьшает MVP.
