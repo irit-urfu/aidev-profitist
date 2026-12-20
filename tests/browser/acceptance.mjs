@@ -85,6 +85,28 @@ try {
  assert.match(await page.locator('[data-price]').innerText(),/40\s*000 ₽ × 2/);
  assert.match(await page.locator('[data-price]').innerText(),/5\s*000 ₽ × 9 дней × 2/);
  record('FT-11/12/13/14/49: card failure/retry, July climate, unchanged price');
+ const copyLink=page.getByRole('button',{name:'Копировать ссылку',exact:true});
+ assert.equal(await copyLink.count(),1,'Опубликованная карточка должна предлагать копирование ссылки');
+ await page.context().grantPermissions(['clipboard-read','clipboard-write'],{origin:base});
+ await copyLink.focus();
+ await page.keyboard.press('Enter');
+ await page.getByRole('status').filter({hasText:'Ссылка скопирована'}).waitFor();
+ const copied=await page.evaluate(()=>navigator.clipboard.readText());
+ assert.equal(copied,base+'/destinations/antalya');
+ const recipient=await browser.newPage({viewport:{width:360,height:844}});
+ try {
+  await recipient.addInitScript(()=>{navigator.clipboard.writeText=async()=>{throw new DOMException('Denied','NotAllowedError');};});
+  await recipient.goto(copied+'?extra=1#details');
+  await recipient.getByRole('heading',{name:'Анталья, Турция',exact:true}).waitFor();
+  assert.equal(await recipient.locator('[data-price]').count(),0);
+  await recipient.getByRole('button',{name:'Копировать ссылку',exact:true}).click();
+  await recipient.getByRole('status').filter({hasText:'Скопируйте ссылку вручную'}).waitFor();
+  const manualLink=recipient.getByRole('textbox',{name:'Ссылка на направление',exact:true});
+  assert.equal(await manualLink.inputValue(),copied);
+  assert.equal(await manualLink.getAttribute('readonly'),'');
+  assert(await recipient.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),'manual link mobile overflow');
+ } finally {await recipient.close();}
+ record('lab11: keyboard copy, clean link in a new session and clipboard denial');
  await page.getByRole('link',{name:'К результатам',exact:true}).click();
  assert.equal(await page.getByLabel('Сортировка',{exact:true}).inputValue(),'duration');
  await page.reload();
@@ -99,10 +121,12 @@ try {
  await page.goto(base+'/destinations/yerevan');
  await page.getByText('Направление больше недоступно',{exact:true}).waitFor();
  assert.equal(await page.locator('[data-price]').count(),0);
+ assert.equal(await copyLink.count(),0);
  for(const id of ['istanbul','missing']){
   const response=await page.goto(base+'/destinations/'+id);
   assert.equal(response.status(),404);
   await page.getByText('Направление не найдено',{exact:true}).waitFor();
+  assert.equal(await copyLink.count(),0);
  }
  record('FT-19: withdrawn, draft and unknown states with actual HTTP 404');
  await page.goto(base+'/results');
