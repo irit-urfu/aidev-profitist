@@ -134,6 +134,31 @@ function renderResults() {
     facts.append(node('span',`${climate.temperature_c} °C`),node('span',duration),node('span',flight.direct?'Прямой рейс':'С пересадкой'),node('span',`Виза ${card.visa}`));content.append(facts,action('Подробнее',`/destinations/${card.id}`,()=>navigate(`/destinations/${card.id}`,{fromResults:true})));item.append(content);list.append(item);
   }app.append(list);
 }
+function copyDestinationLink(id) {
+  const url=new URL(`/destinations/${encodeURIComponent(id)}`,location.origin).href;
+  const control=node('div');
+  const button=node('button','Копировать ссылку',{type:'button'});
+  const status=node('p','',{role:'status',class:'hint'});
+  const link=node('input',null,{type:'text','aria-label':'Ссылка на направление',readonly:'',hidden:''});
+  link.value=url;
+  let copying=false;
+  button.addEventListener('click',async()=>{
+    if(copying)return;
+    copying=true;
+    try {
+      await navigator.clipboard.writeText(url);
+      link.hidden=true;
+      status.textContent='Ссылка скопирована';
+    } catch {
+      link.hidden=false;
+      status.textContent='Скопируйте ссылку вручную';
+    } finally {
+      copying=false;
+    }
+  });
+  control.append(button,status,link);
+  return control;
+}
 async function renderCard(id,chosenMonth) {
   const fromResults=history.state?.fromResults===true && session?.results.some(result=>result.card.id===id);
   const month=chosenMonth||(fromResults?Number(session.query.departure.slice(5,7)):new Date().getMonth()+1);
@@ -144,7 +169,8 @@ async function renderCard(id,chosenMonth) {
     app.append(action(fromResults?'К результатам':'К подбору',fromResults?'/results':'/',()=>navigate(fromResults?'/results':'/')));
     const {card,climate,price}=data;
     app.append(title(card.holiday_type,`${card.city}, ${card.country}`));
-    if(!card.available)app.append(node('p','Направление больше недоступно',{class:'notice',role:'status'}));
+    if(card.available)app.append(copyDestinationLink(card.id));
+    else app.append(node('p','Направление больше недоступно',{class:'notice',role:'status'}));
     const layout=node('div',null,{class:'card-layout'});const description=node('section',null,{class:'destination-copy'});
     description.append(node('img',null,{src:card.photo,alt:card.city,width:800,height:500,class:'destination-photo'}),node('p',card.description),node('p',`${money(card.daily_rub)} в день на человека`),node('p',`Виза ${card.visa}`));
     if(card.entry_conditions)description.append(node('p',`Условия въезда: ${card.entry_conditions.toLowerCase()}`));
