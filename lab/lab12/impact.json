@@ -1,0 +1,73 @@
+{
+  "method_commit": "b1e8e85c71e4cdc05b8097aa3882c33e4cc1fc72",
+  "method_version": "0.6.0",
+  "route": "pipelines/feature.md",
+  "placement": "closed-local-approved",
+  "answers": [
+    {
+      "question": "1",
+      "answer": "yes",
+      "evidence": "Новый сценарий явного сброса параметров формы. В design.md E1 и frontend/app.js renderForm описаны ввод и валидация; действия очистки нет."
+    },
+    {
+      "question": "2",
+      "answer": "yes",
+      "evidence": "В E1 появляется кнопка «Очистить форму», после неё очищаются поля и сообщения об ошибках."
+    },
+    {
+      "question": "3",
+      "answer": "no",
+      "evidence": "Правила БП-1–БП-7, формула Pricing и ограничения запросов не изменяются."
+    },
+    {
+      "question": "4",
+      "answer": "no",
+      "evidence": "Действие локальное, HTTP api.md не расширяется и запрос при очистке не отправляется."
+    },
+    {
+      "question": "5",
+      "answer": "no",
+      "evidence": "Используются уже существующие значения полей формы; новые сохраняемые данные не вводятся."
+    },
+    {
+      "question": "6",
+      "answer": "no",
+      "evidence": "Работа только на loopback и тестовых данных, внешних записей и доступа к аккаунтам нет."
+    },
+    {
+      "question": "7",
+      "answer": "no",
+      "evidence": "Новые числовые НФТ не вводятся. Для кнопки действуют существующие 44×44 и отсутствие overflow на 360px."
+    },
+    {
+      "question": "8",
+      "answer": "no",
+      "evidence": "Запуск Python, статический JS и sessionStorage сохраняются, зависимостей и миграций не требуется."
+    }
+  ],
+  "files": [
+    "docs/product.md",
+    "docs/spec.md",
+    "docs/design.md",
+    "docs/architecture.md",
+    "docs/testing.md",
+    "docs/tasks.md",
+    "tasks/T-010.md",
+    "frontend/app.js",
+    "tests/acceptance/reset-form.cjs",
+    "lab/lab12/task.md",
+    "lab/lab12/plan.md",
+    "lab/lab12/impact.json",
+    "lab/lab12/report.md",
+    "lab/lab12/baseline.txt",
+    "lab/lab12/red.json",
+    "lab/lab12/green.txt",
+    "lab/lab12/review.md",
+    "lab/lab12/test-manifest.md",
+    "lab/lab12/method-init.json",
+    "lab/lab12/method-after-a.json",
+    "lab/lab12/method-after-e.json",
+    "lab/lab12/method-package.json",
+    "lab/lab12/test-manifest.json"
+  ]
+}
