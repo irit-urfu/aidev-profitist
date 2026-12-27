@@ -74,6 +74,9 @@
     "lab/lab12/green-runner.json",
     "frontend/styles.css",
     "lab/lab12/contrast-red.json",
-    "lab/lab12/final-runner.json"
+    "lab/lab12/final-runner.json",
+    "lab/lab12/check-mutations.py",
+    "lab/lab12/mutations.json",
+    "lab/lab12/scan-summary.json"
   ]
 }
