@@ -1,0 +1,12 @@
+{
+  "method_sha": "b1e8e85c71e4cdc05b8097aa3882c33e4cc1fc72",
+  "command": "python3 checks/scan_secrets.py ../profitist-lab12 --repo ../profitist-lab12 --base 92df329d445e3ae0abd3b86f787ac25504592b7a --history",
+  "exit_code": 1,
+  "findings": 311,
+  "categories": {
+    "email": 228,
+    "card": 80,
+    "inn": 3
+  },
+  "classification": "not completed; no values reproduced; original scan kept locally"
+}

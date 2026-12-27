@@ -1,0 +1,14 @@
+{
+  "change_type": "new",
+  "red": [
+    {
+      "command": "NODE_PATH=/Users/ivanmihajlov/Documents/Codex/2026-11-08/yfq/work/aidev-profitist/node_modules node acceptance_tests/reset-form.cjs",
+      "exit_code": 0,
+      "output": "{\n  \"cases\": [\n    {\n      \"name\": \"baseline: empty submit reports five required fields\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: semantic button follows submit in form\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: all populated values reset and city receives focus\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: reset clears errors and next submit validates five fields\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: keyboard Enter activates reset\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: keyboard Space activates reset\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: populated invalid fields lose errors and invalid values on reset\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: empty and repeated reset are safe and make no requests\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: successful results and chosen sort survive reset and back\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: mobile reset target is at least 44×44 with no overflow\",\n      \"status\": \"PASS\"\n    },\n    {\n      \"name\": \"E1: exact visible reset caption has readable contrast\",\n      \"status\": \"PASS\"\n    }\n  ],\n  \"passed\": 11,\n  \"failed\": 0\n}\n",
+      "recorded_by": "orchestrator",
+      "sha": "45dbd64"
+    }
+  ],
+  "before": [],
+  "after": []
+}
