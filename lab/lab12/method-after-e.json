@@ -1,0 +1,43 @@
+{
+  "task": "lab12",
+  "stage": "after-e",
+  "attempt": 1,
+  "passed": false,
+  "checks": [
+    {
+      "name": "tests",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "steps",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "sensitive",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    },
+    {
+      "name": "invisible",
+      "passed": false,
+      "skipped": false,
+      "errors": [
+        "Diff содержит признак агента"
+      ]
+    },
+    {
+      "name": "impact",
+      "passed": true,
+      "skipped": false,
+      "errors": []
+    }
+  ],
+  "instruments": {
+    "sensitive": "patterns"
+  }
+}

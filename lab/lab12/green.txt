@@ -1,0 +1,124 @@
+Independent browser acceptance, exit 0
+{
+  "cases": [
+    {
+      "name": "baseline: empty submit reports five required fields",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: semantic button follows submit in form",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: all populated values reset and city receives focus",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: reset clears errors and next submit validates five fields",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: keyboard Enter activates reset",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: keyboard Space activates reset",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: populated invalid fields lose errors and invalid values on reset",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: empty and repeated reset are safe and make no requests",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: successful results and chosen sort survive reset and back",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: mobile reset target is at least 44×44 with no overflow",
+      "status": "PASS"
+    }
+  ],
+  "passed": 10,
+  "failed": 0
+}
+
+Unit/HTTP regression, exit 0
+test_card_is_immutable (test_catalog.CatalogTest.test_card_is_immutable) ... ok
+test_catalog_price_integrates_with_pricing (test_catalog.CatalogTest.test_catalog_price_integrates_with_pricing) ... ok
+test_default_conditions_and_repeat_with_iterator (test_catalog.CatalogTest.test_default_conditions_and_repeat_with_iterator) ... ok
+test_draft_and_unknown_are_indistinguishable (test_catalog.CatalogTest.test_draft_and_unknown_are_indistinguishable) ... ok
+test_duplicate_ids_rejected (test_catalog.CatalogTest.test_duplicate_ids_rejected) ... ok
+test_empty_catalog (test_catalog.CatalogTest.test_empty_catalog) ... ok
+test_enum_fields_reject_comparison_objects (test_catalog.CatalogTest.test_enum_fields_reject_comparison_objects) ... ok
+test_invalid_records (test_catalog.CatalogTest.test_invalid_records) ... ok
+test_optional_conditions (test_catalog.CatalogTest.test_optional_conditions) ... ok
+test_published_card_preserves_all_fields (test_catalog.CatalogTest.test_published_card_preserves_all_fields) ... ok
+test_source_list_is_snapshotted (test_catalog.CatalogTest.test_source_list_is_snapshotted) ... ok
+test_withdrawn_card (test_catalog.CatalogTest.test_withdrawn_card) ... ok
+test_withdrawn_preserves_complete_content (test_catalog.CatalogTest.test_withdrawn_preserves_complete_content) ... ok
+test_each_filter_individually (test_cli.ConsoleTest.test_each_filter_individually) ... ok
+test_empty (test_cli.ConsoleTest.test_empty) ... ok
+test_errors_have_no_traceback (test_cli.ConsoleTest.test_errors_have_no_traceback) ... ok
+test_filters_reach_search (test_cli.ConsoleTest.test_filters_reach_search) ... ok
+test_help (test_cli.ConsoleTest.test_help) ... ok
+test_main_path (test_cli.ConsoleTest.test_main_path) ... ok
+test_budget_boundaries (test_pricing.PricingTest.test_budget_boundaries) ... ok
+test_budget_exceeded_flag_is_bool (test_pricing.PricingTest.test_budget_exceeded_flag_is_bool) ... ok
+test_calendar_boundaries_and_people (test_pricing.PricingTest.test_calendar_boundaries_and_people) ... ok
+test_error_order (test_pricing.PricingTest.test_error_order) ... ok
+test_invalid_dates (test_pricing.PricingTest.test_invalid_dates) ... ok
+test_large_integer_prices_are_exact (test_pricing.PricingTest.test_large_integer_prices_are_exact) ... ok
+test_minimum_budget_and_output_types (test_pricing.PricingTest.test_minimum_budget_and_output_types) ... ok
+test_numeric_ranges (test_pricing.PricingTest.test_numeric_ranges) ... ok
+test_reference_breakdown (test_pricing.PricingTest.test_reference_breakdown) ... ok
+test_repeat_does_not_mutate_request (test_pricing.PricingTest.test_repeat_does_not_mutate_request) ... ok
+test_strict_date_types (test_pricing.PricingTest.test_strict_date_types) ... ok
+test_strict_numeric_types (test_pricing.PricingTest.test_strict_numeric_types) ... ok
+test_validation_precedence (test_pricing.PricingTest.test_validation_precedence) ... ok
+test_zero_catalog_prices (test_pricing.PricingTest.test_zero_catalog_prices) ... ok
+test_equal_names_use_original_name_and_id (test_search.SearchTest.test_equal_names_use_original_name_and_id) ... ok
+test_equal_prices_use_russian_city_order (test_search.SearchTest.test_equal_prices_use_russian_city_order) ... ok
+test_filters_and_unavailable_records (test_search.SearchTest.test_filters_and_unavailable_records) ... ok
+test_invalid_and_duplicate_flights (test_search.SearchTest.test_invalid_and_duplicate_flights) ... ok
+test_invalid_request_on_empty_catalog (test_search.SearchTest.test_invalid_request_on_empty_catalog) ... ok
+test_pricing_errors_survive_empty_catalog (test_search.SearchTest.test_pricing_errors_survive_empty_catalog) ... ok
+test_reference_and_budget_boundaries (test_search.SearchTest.test_reference_and_budget_boundaries) ... ok
+test_shared_demo_excludes_missing_fare_and_unavailable (test_search.SearchTest.test_shared_demo_excludes_missing_fare_and_unavailable) ... ok
+test_backend_package_is_importable (test_structure.StructureTest.test_backend_package_is_importable) ... ok
+test_routes_errors_and_security (test_web_http.HttpTest.test_routes_errors_and_security) ... ok
+test_search_and_detail (test_web_http.HttpTest.test_search_and_detail) ... ok
+test_card_climate_and_price_unchanged (test_web_service.WebServiceTest.test_card_climate_and_price_unchanged) ... ok
+test_collects_all_errors_and_preserves_input (test_web_service.WebServiceTest.test_collects_all_errors_and_preserves_input) ... ok
+test_direct_withdrawn_missing_and_month_errors (test_web_service.WebServiceTest.test_direct_withdrawn_missing_and_month_errors) ... ok
+test_full_reference_and_budget (test_web_service.WebServiceTest.test_full_reference_and_budget) ... ok
+test_prepared_catalog_with_200_published_destinations (test_web_service.WebServiceTest.test_prepared_catalog_with_200_published_destinations) ... ok
+test_sorts_and_filters (test_web_service.WebServiceTest.test_sorts_and_filters) ... ok
+test_strict_types_dates_and_boundaries (test_web_service.WebServiceTest.test_strict_types_dates_and_boundaries) ... ok
+test_weather_duration_ties_use_price_then_city (test_web_service.WebServiceTest.test_weather_duration_ties_use_price_then_city) ... ok
+
+----------------------------------------------------------------------
+Ran 52 tests in 1.502s
+
+OK
+
+Existing browser acceptance, exit 0
+PASS FT-4/8: empty required fields and ten supported cities
+PASS FT-8: all invalid fields reported, input retained
+PASS FT-1/2/5/10/49: loading, one failure, retry, six complete results
+PASS FT-6/7: exact weather and duration orders
+PASS FT-11/12/13/14/49: card failure/retry, July climate, unchanged price
+PASS FT-50: back and reload restore results and sort
+PASS FT-15: direct link in existing tab has no price
+PASS FT-19: withdrawn, draft and unknown states with actual HTTP 404
+PASS FT-9/50: empty recovery, retained form and reset sort
+PASS FT-3: holiday and visa filters through real browser
+PASS FT-12: February trip versus January device month in same tab
+PASS corrupted tab session recovers to usable form
+PASS structurally invalid JSON session recovers to usable form
+OK 13 browser scenario groups
+
+compileall, node --check, test manifest check, git diff --check: exit 0

@@ -97,7 +97,14 @@ function renderForm(errors={}) {
   field(grid,'budget_rub','Бюджет на всех, ₽','number',values.budget_rub,null,errors);
   field(grid,'holiday_type','Тип отдыха','text',values.holiday_type||'любой',[['любой','Любой'],['море','Море'],['горы','Горы'],['город','Город'],['природа','Природа']],errors);
   form.append(grid);
-  const visa=node('label',null,{class:'check'});const checkbox=node('input',null,{type:'checkbox',name:'visa_free'});checkbox.checked=!!values.visa_free;visa.append(checkbox,node('span','Только без визы'));form.append(visa,node('button','Подобрать направления',{type:'submit'}),node('p','Стоимость — оценка на всех путешественников',{class:'hint'}));
+  const visa=node('label',null,{class:'check'});const checkbox=node('input',null,{type:'checkbox',name:'visa_free'});checkbox.checked=!!values.visa_free;visa.append(checkbox,node('span','Только без визы'));
+  const clear=node('button','Очистить форму',{type:'button'});
+  clear.addEventListener('click',()=>{
+    draft={};
+    renderForm();
+    app.querySelector('[name="city"]').focus();
+  });
+  form.append(visa,node('button','Подобрать направления',{type:'submit'}),clear,node('p','Стоимость — оценка на всех путешественников',{class:'hint'}));
   form.addEventListener('submit',event=>{
     event.preventDefault();const values=Object.fromEntries(new FormData(form));
     const query={...values,travelers:values.travelers===''?'':Number(values.travelers),budget_rub:values.budget_rub===''?'':Number(values.budget_rub),visa_free:checkbox.checked,today:today(),sort:'price'};
