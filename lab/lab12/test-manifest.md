@@ -22,3 +22,11 @@ Execution: only checks/test_runner.py, which creates a detached baseline worktre
 Recorded baseline execution in red.json: exit 1, one PASS and nine FAIL. All nine E1 failures explicitly report missing «Очистить форму». Baseline validation passes; the history case successfully reaches six results and observable weather sorting before failing on the missing reset button. The populated-invalid case reaches standard validation and invalid fields before the missing-button failure. This is a feature red, not an environment/dependency error. Execution required sandbox escalation to bind localhost; the recorded red run successfully started the server and Chrome.
 
 These tests are ready to freeze before implementation. No further edits are intended without a concrete test defect or an explicitly agreed contract change.
+
+## Justified followup after original red freeze
+
+Independent review identified a verification gap for the already agreed visible exact caption: accessible name and button visibility can remain correct while white text on white background makes the label unreadable. The original ten cases remain unchanged. One additional black-box case requires exact visible innerText «Очистить форму», visible computed style, nonzero opacity and foreground alpha, an opaque own background, and WCAG contrast of at least 4.5:1. It reads computed styles only, uses the rendered text-fill color, alpha-composites foreground if needed, and calculates standard sRGB relative luminance. No source code was inspected.
+
+The followup is evaluated separately on visual-change commit 8daee14. Its evidence is contrast-red.json; the original baseline red.json remains untouched. This strengthens verification of the existing text-label requirement and does not weaken any frozen case.
+
+Observed followup result on 8daee14: exit 1, original ten cases PASS, new caption contrast case FAIL. Measured foreground rgb(255, 255, 255), own background rgb(255, 255, 255), contrast 1.00:1 against required 4.5:1. Recorded in contrast-red.json.
