@@ -98,7 +98,7 @@ function renderForm(errors={}) {
   field(grid,'holiday_type','Тип отдыха','text',values.holiday_type||'любой',[['любой','Любой'],['море','Море'],['горы','Горы'],['город','Город'],['природа','Природа']],errors);
   form.append(grid);
   const visa=node('label',null,{class:'check'});const checkbox=node('input',null,{type:'checkbox',name:'visa_free'});checkbox.checked=!!values.visa_free;visa.append(checkbox,node('span','Только без визы'));
-  const clear=node('button','Очистить форму',{type:'button'});
+  const clear=node('button','Очистить форму',{type:'button',class:'action'});
   clear.addEventListener('click',()=>{
     draft={};
     renderForm();

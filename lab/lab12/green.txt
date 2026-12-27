@@ -122,3 +122,65 @@ PASS structurally invalid JSON session recovers to usable form
 OK 13 browser scenario groups
 
 compileall, node --check, test manifest check, git diff --check: exit 0
+
+After independent review visual followup: reset target separated12px and uses existing secondary action style.
+{
+  "cases": [
+    {
+      "name": "baseline: empty submit reports five required fields",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: semantic button follows submit in form",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: all populated values reset and city receives focus",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: reset clears errors and next submit validates five fields",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: keyboard Enter activates reset",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: keyboard Space activates reset",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: populated invalid fields lose errors and invalid values on reset",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: empty and repeated reset are safe and make no requests",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: successful results and chosen sort survive reset and back",
+      "status": "PASS"
+    },
+    {
+      "name": "E1: mobile reset target is at least 44×44 with no overflow",
+      "status": "PASS"
+    }
+  ],
+  "passed": 10,
+  "failed": 0
+}
+PASS FT-4/8: empty required fields and ten supported cities
+PASS FT-8: all invalid fields reported, input retained
+PASS FT-1/2/5/10/49: loading, one failure, retry, six complete results
+PASS FT-6/7: exact weather and duration orders
+PASS FT-11/12/13/14/49: card failure/retry, July climate, unchanged price
+PASS FT-50: back and reload restore results and sort
+PASS FT-15: direct link in existing tab has no price
+PASS FT-19: withdrawn, draft and unknown states with actual HTTP 404
+PASS FT-9/50: empty recovery, retained form and reset sort
+PASS FT-3: holiday and visa filters through real browser
+PASS FT-12: February trip versus January device month in same tab
+PASS corrupted tab session recovers to usable form
+PASS structurally invalid JSON session recovers to usable form
+OK 13 browser scenario groups

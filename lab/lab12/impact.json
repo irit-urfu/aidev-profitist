@@ -70,6 +70,8 @@
     "lab/lab12/method-package.json",
     "lab/lab12/test-manifest.json",
     "lab/lab12/images/mobile-form.png",
-    "lab/lab12/images/desktop-form.png"
+    "lab/lab12/images/desktop-form.png",
+    "lab/lab12/green-runner.json",
+    "frontend/styles.css"
   ]
 }
